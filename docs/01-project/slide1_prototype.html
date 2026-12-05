@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELFAN TV — Slide 1 Prototype (Welcome / Salam)</title>
+<style>
+  :root{
+    --bg:#0B1220;
+    --bg-soft:#101A26;
+    --surface:#111C2E;
+    --surface-2:#16243A;
+    --border:#24405A;
+    --primary:#2DD4BF;
+    --primary-d:#0D9488;
+    --accent:#F59E0B;
+    --accent-d:#D97706;
+    --text:#E6F4F1;
+    --text-muted:#94A3B8;
+    --ghost:rgba(148,163,184,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#03060c;color:var(--text);}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .cover{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:16px;background:radial-gradient(1200px 600px at 50% -10%, #0c1422 0%, #03060c 70%)}
+  .sheet{width:100%;max-width:1920px;aspect-ratio:16/9;position:relative;
+    display:flex;flex-direction:column;border-radius:18px;overflow:hidden;
+    background:var(--bg);box-shadow:0 30px 80px -30px #000;border:1px solid var(--border)}
+  .sheet::before{content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(1200px 600px at 50% 0%, rgba(45,212,191,.06), transparent 60%),
+      radial-gradient(800px 400px at 80% 100%, rgba(245,158,11,.05), transparent 60%);
+    pointer-events:none}
+  .caption-top{position:absolute;top:10px;left:14px;z-index:5;
+    font-size:11px;color:var(--text-muted);letter-spacing:.4px;
+    background:rgba(8,14,22,.55);padding:3px 9px;border-radius:999px;
+    backdrop-filter:blur(3px)}
+  .caption-device{min-width:120px;text-align:center}
+  .stage{position:relative;width:100%;height:100%;display:flex;flex-direction:column}
+
+  /* ===== HEADER ===== */
+  .header{height:60px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 36px;background:linear-gradient(180deg,#0a1018,#0c1320);
+    border-bottom:1px solid var(--ghost)}
+  .header .title{font-size:22px;font-weight:600;letter-spacing:.4px;color:var(--text)}
+  .header .meta{display:flex;align-items:center;gap:14px}
+  .header .date{font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
+  .header .hijriah{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.3px}
+  .header .brand{position:relative}
+  .header .elfan-wordmark{font-size:14px;font-weight:600;color:var(--primary);
+    letter-spacing:.3px;text-transform:uppercase}
+  .header .elfan-wordmark .dot{color:var(--accent)}
+  .header .elfan-sub{font-size:11px;color:var(--text-muted);letter-spacing:.3px}
+
+  /* ===== BODY K-1 ===== */
+  .body{flex:1;display:flex;position:relative}
+  .divider{position:absolute;left:50%;top:0;bottom:0;width:2px;
+    background:var(--ghost);transform:translateX(-50%)}
+  .panel-left{flex:1.38;display:flex;flex-direction:column;justify-content:center;
+    padding:36px 44px;background:linear-gradient(180deg,#0d1824 0%, #0a1420 100%)}
+  .panel-left::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(45,212,191,.18),transparent)}
+  .panel-left .basmalah{font-size:22px;color:var(--primary);font-weight:600;
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;letter-spacing:.4px;
+    background:#11232e;border:1px solid rgba(45,212,191,.18);border-radius:10px;
+    padding:7px 14px;display:inline-block}
+  .panel-left .salam{font-size:64px;font-weight:700;color:var(--accent);
+    line-height:1.08;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;
+    letter-spacing:.6px;margin-top:26px;text-shadow:0 0 24px rgba(245,158,11,.28)}
+  .panel-left .welcome{font-size:24px;color:var(--text);margin-top:28px}
+  .panel-left .welcome-accent{font-size:34px;color:var(--accent);font-weight:700;
+    margin-top:6px;letter-spacing:.6px}
+  .panel-left .greeting{font-size:19px;color:var(--text-muted);margin-top:26px;max-width:620px;line-height:1.5}
+  .panel-left .identities{margin-top:auto;padding-top:24px;display:flex;gap:24px;align-items:baseline}
+  .panel-left .identity-brand{font-size:15px;color:var(--primary);font-weight:600;letter-spacing:.4px}
+  .panel-left .identity-system{font-size:13px;color:var(--text-muted)}
+  .panel-left .identity-sep{color:var(--accent);font-weight:700}
+
+  .panel-right{flex:.82;display:flex;flex-direction:column;align-items:center;
+    padding:24px 28px;background:linear-gradient(180deg,#0a1320 0%, #080f18 100%)}
+  .panel-right .brand-stack{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .panel-right .elfan-logo{width:auto;height:120px;object-fit:contain;
+    filter:drop-shadow(0 0 14px rgba(45,212,191,.22))}
+  .panel-right .label-elfan{font-size:14px;color:var(--primary);font-weight:600;
+    letter-spacing:.4px;text-align:center}
+  .panel-right .label-lw{font-size:12px;color:var(--text-muted);letter-spacing:.3px;text-align:center}
+  .panel-right .lw-logo{width:auto;height:64px;object-fit:contain;margin-top:8px}
+  .panel-right .clock-box{margin-top:auto;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle at 50% 40%, #16273a, #080f18 80%);
+    border:2px solid rgba(245,158,11,.55);
+    box-shadow:0 0 36px rgba(245,158,11,.18);position:relative}
+  .panel-right .clock-ring{position:absolute;inset:4px;border-radius:50%;
+    border:1px solid rgba(148,163,184,.3)}
+  .panel-right .clock svg{position:absolute;inset:0;width:100%;height:100%}
+  .panel-right .time-label{position:absolute;bottom:-20px;font-size:13px;color:var(--text-muted);
+    letter-spacing:.5px;font-variant-numeric:tabular-nums}
+  .panel-right .hijriah-line{font-size:15px;color:var(--accent);font-weight:600;margin-top:12px;
+    font-variant-numeric:tabular-nums;letter-spacing:.3px}
+  .panel-right .hijriah-sub{font-size:12px;color:var(--text-muted)}
+
+  /* ===== FOOTER ===== */
+  .footer{height:48px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 36px;background:#080f18;border-top:1px solid var(--ghost)}
+  .footer .loc{font-size:13px;color:var(--text-muted);display:flex;align-items:center;gap:8px}
+  .footer .loc .dot{width:10px;height:10px;border-radius:50%;background:var(--primary);
+    box-shadow:0 0 10px rgba(45,212,191,.5)}
+  .footer .loc .sub{color:var(--accent);font-weight:600;margin-left:6px}
+  .footer .right{font-size:16px;color:var(--accent);font-weight:700;letter-spacing:.5px}
+
+  /* ===== DEVICE SHELLS ===== */
+  .tv .sheet{border-radius:18px}
+  .tv .panel-left .salam{font-size:72px}
+  .tv .panel-left .basmalah{font-size:26px}
+  .tv .panel-right .clock-box{width:260px;height:260px}
+  .tv .panel-right .clock-box .clock svg{transform:scale(1.06)}
+  .tv .panel-right .elfan-logo{height:150px}
+  .tv .header .title{font-size:26px}
+  .tv .header .date{font-size:17px}
+
+  .desktop .sheet{border-radius:14px}
+  .desktop .panel-left{padding:32px 40px}
+  .desktop .panel-left .salam{font-size:60px}
+  .desktop .panel-left .basmalah{font-size:20px}
+  .desktop .panel-right .clock-box{width:180px;height:180px}
+  .desktop .panel-right .elfan-logo{height:90px}
+  .desktop .header{padding:0 30px}
+  .desktop .header .title{font-size:20px}
+  .desktop .header .date{font-size:14px}
+
+  .tablet .sheet{border-radius:16px}
+  .tablet .panel-left{padding:26px 30px}
+  .tablet .panel-left .salam{font-size:52px}
+  .tablet .panel-left .basmalah{font-size:18px}
+  .tablet .panel-right .clock-box{width:150px;height:150px}
+  .tablet .panel-right .elfan-logo{height:70px}
+  .tablet .header{padding:0 22px}
+  .tablet .header .title{font-size:18px;max-width:42%}
+  .tablet .header .meta{gap:10px}
+  .tablet .header .date{font-size:13px}
+  .tablet .footer{padding:0 22px}
+  .tablet .footer .loc{font-size:12px}
+  .tablet .footer .right{font-size:14px}
+
+  .mobile{overflow:hidden}
+  .mobile .sheet{border-radius:8px;aspect-ratio:auto;min-height:0;max-height:100vh;flex-direction:column}
+  .mobile .stage{flex-direction:column}
+  .mobile .divider{display:none}
+  .mobile .body{flex-direction:column}
+  .mobile .panel-left{flex:1;padding:22px 20px;justify-content:center}
+  .mobile .panel-left .salam{font-size:44px}
+  .mobile .panel-left .basmalah{font-size:18px}
+  .mobile .panel-right{margin-top:18px;width:100%;height:auto;align-items:center;
+    background:linear-gradient(180deg,#0a1320 0%, #080f18 100%)}
+  .mobile .panel-right .brand-stack{gap:10px}
+  .mobile .panel-right .elfan-logo{height:82px}
+  .mobile .panel-right .label-elfan{font-size:13px}
+  .mobile .panel-right .lw-logo{height:44px}
+  .mobile .panel-right .clock-box{width:150px;height:150px}
+  .mobile .header{padding:12px 16px}
+  .mobile .header .title{font-size:16px;max-width:50%}
+  .mobile .header .meta{gap:8px}
+  .mobile .header .date{font-size:12px}
+  .mobile .header .hijriah{font-size:11px}
+  .mobile .footer{padding:10px 14px;height:48px}
+  .mobile .footer .loc{font-size:11px}
+  .mobile .footer .right{font-size:13px}
+
+  /* hidolin untuk demonstrasi adaptive saja; di aplikasi sesungguhnya state di shell */
+  .hidden{display:none}
+  /* gunakan class .show-on-[name] jika ingin tunjuk per-device dalam demo */
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="sheet tv">
+    <div class="caption-top caption-device">Android TV · 16:9 · Kanvas 1920×1080</div>
+
+    <div class="stage">
+      <header class="header">
+        <div class="title">Welcome / Salam</div>
+        <div class="meta">
+          <span class="date">Jumat, 4 Februari 2026</span>
+          <span class="hijriah">1448 H · Rabi’ II</span>
+          <span class="brand">
+            <span class="elfan-wordmark">ELFAN<span class="dot">.</span> AI ACADEMY</span>
+            <span class="elfan-sub">Elfan AI Academy · Alwustho Technologies</span>
+          </span>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="panel-left">
+          <div class="basmalah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="salam">Assalamu'alaikum warahmatullahi wabarakatuh</div>
+          <div class="welcome">Welcome to</div>
+          <div class="welcome-accent">ELFAN TV</div>
+          <div class="greeting">Selamat datang di lingkungan pendidikan kami.<br>
+          Salam hangat dari Elfan AI Academy bersama Alwustho Technologies.<br>
+          Siap menyampaikan pengumuman, jadwal, dan layanan digital untuk komunitas pesantren.</div>
+          <div class="identities">
+            <span class="identity-brand">Elfan AI Academy</span>
+            <span class="identity-sep">·</span>
+            <span class="identity-system">ELFAN Smart Audio</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="panel-right">
+          <div class="brand-stack">
+            <img class="elfan-logo" src="assets/branding/Elfan AI Academy Logo Transparent 2.png"
+                 alt="Logo Elfan AI Academy" loading="lazy">
+            <div class="label-elfan">Elfan AI Academy</div>
+            <img class="lw-logo" src="assets/branding/logo alwustho.png"
+                 alt="Logo Alwustho Technologies" loading="lazy">
+            <div class="label-lw">Alwustho Technologies</div>
+          </div>
+          <div class="clock-box">
+            <div class="clock-ring"></div>
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(148,163,184,.32)" stroke-width="1"/>
+              <g stroke="rgba(180,195,212,.9)" stroke-width="1.6" stroke-linecap="round">
+                <line x1="60" y1="10" x2="60" y2="16"/>
+                <line x1="110" y1="60" x2="104" y2="60"/>
+                <line x1="60" y1="110" x2="60" y2="104"/>
+                <line x1="10" y1="60" x2="16" y2="60"/>
+              </g>
+              <g fill="rgba(148,163,184,.95)" font-family="Segoe UI" font-size="8" text-anchor="middle">
+                <text x="60" y="19">12</text><text x="91" y="22">1</text><text x="104" y="64">2</text>
+                <text x="96" y="104">3</text><text x="60" y="111">4</text><text x="24" y="104">5</text>
+                <text x="8" y="64">6</text><text x="14" y="22">7</text><text x="24" y="12">8</text>
+                <text x="104" y="13">9</text><text x="106" y="12">10</text><text x="91" y="14">11</text>
+              </g>
+              <line x1="60" y1="60" x2="60" y2="30" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
+              <line x1="60" y1="60" x2="92" y2="60" stroke="rgba(190,210,220,.95)" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="60" cy="60" r="2.6" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="time-label">08:37 · waktu perangkat</div>
+          <div class="hijriah-line">1448 H · Rabi’ II</div>
+          <div class="hijriah-sub">Jumadal Akhira · konfigurasi TBD</div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="loc">
+          <span class="dot"></span>
+          LCD TV · Ruang Mawlp.18
+          <span class="sub">Sinkronisasi: aktif</span>
+        </div>
+        <div class="right">1 / 6</div>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Adaptive demonstratif: ganti shell demo sesuai ukuran jendela.
+  // Di aplikasi sesungguhnya, state per-device diatur oleh shell (TvShell, DesktopShell, TabletShell, MobileShell).
+  (function(){
+    const root = document.querySelector('.cover');
+    const sheets = Array.from(root.querySelectorAll('.sheet'));
+    function hideAll(){
+      sheets.forEach(s=>s.classList.add('hidden'));
+    }
+    function show(name){
+      hideAll();
+      const target = root.querySelector('.sheet.'+name);
+      if(target) target.classList.remove('hidden');
+    }
+
+    function classify(){
+      const w = window.innerWidth;
+      if(w < 600) return 'mobile';
+      if(w < 900) return 'tablet';
+      if(w < 1300) return 'desktop';
+      return 'tv';
+    }
+
+    // Gunakan TV default saat listen makro, lalu ikuti kelas window.
+    // Untuk demonstrasi visual langsung, pegang satu shell per kondisi lebar.
+    // Jika ingin melihat satu perangkat, klik contol yang disediakan.
+    window.__slide1Demo = { show, classify };
+  })();
+
+  // Tombol kecil untuk fokus demonstrasi, ditempatkan di pojok agar tidak ganggu desain.
+  (function(){
+    const cover = document.querySelector('.cover');
+    const ui = document.createElement('div');
+    ui.style.cssText = 'position:absolute;top:10px;right:14px;z-index:30;display:flex;gap:6px;';
+    const labels = [
+      ['tv','TV (16:9)'],
+      ['desktop','Desktop'],
+      ['tablet','Tablet'],
+      ['mobile','Mobile']
+    ];
+    labels.forEach(([cls,label])=>{
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.style.cssText = 'font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid rgba(148,163,184,.3);background:#0c1624;color:#cdd9e6;cursor:pointer;';
+      b.addEventListener('click',()=>{
+        const sheet = cover.querySelector('.sheet.'+cls);
+        if(sheet){
+          cover.querySelectorAll('.sheet').forEach(s=>s.classList.add('hidden'));
+          sheet.classList.remove('hidden');
+          sheet.scrollIntoView({behavior:'smooth',block:'center'});
+        }
+      });
+      ui.appendChild(b);
+    });
+    cover.appendChild(ui);
+  })();
+</script>
+</body>
+</html>

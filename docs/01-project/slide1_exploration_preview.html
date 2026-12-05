@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELFAN TV Slide 1 Eksplorasi Visual</title>
+<style>
+  :root{
+    --bg:#0c0e11;
+    --bg-soft:#121618;
+    --panel-l:#14181f;
+    --panel-r:#0f1217;
+    --amber:#ffb95a;
+    --amber-d:#e89a3c;
+    --teal:#50eacd;
+    --teal-d:#2ea698;
+    --muted:#8c96a2;
+    --muted-l:#b3bed6;
+    --white:#ffffff;
+    --line:rgba(140,150,162,.18);
+    --shadow:0 30px 60px -20px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--white);
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;}
+  .page{display:flex;flex-direction:column;gap:14px;padding:16px;align-items:center;}
+  h1{font-size:18px;letter-spacing:.5px;color:var(--teal);margin:0 0 4px}
+  .sub{font-size:13px;color:var(--muted-l);margin:0 0 6px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;
+    font-size:12px;color:var(--muted-l);margin-bottom:8px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+  .sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:16px;width:100%;max-width:1280px}
+  .device{position:relative;border-radius:14px;overflow:hidden;
+    background:var(--panel-r);box-shadow:var(--shadow);
+    border:1px solid rgba(120,130,150,.14)}
+  .device .frame-bg{position:absolute;inset:0;
+    background:radial-gradient(rgba(30,36,48,.0) 60%, rgba(20,26,36,.55) 100%)}
+  .device .inner{position:absolute;inset:0;display:flex}
+  .device .caption{position:absolute;top:8px;left:10px;
+    font-size:11px;color:var(--muted-l);letter-spacing:.4px;
+    background:rgba(10,12,16,.55);padding:3px 8px;border-radius:6px;
+    backdrop-filter:blur(2px)}
+  .device .badge-right{position:absolute;top:8px;right:10px;
+    font-size:11px;color:var(--muted-l);background:rgba(10,12,16,.55);
+    padding:3px 8px;border-radius:6px;backdrop-filter:blur(2px)}
+  /* split layout */
+  .split{display:flex;height:100%}
+  .split .left{flex:1.6;background:linear-gradient(180deg,#131821,#0f1217);
+    padding:22px 26px 16px;display:flex;flex-direction:column;justify-content:center}
+  .split .right{flex:1;background:#0c121b;
+    padding:18px 20px 14px;display:flex;flex-direction:column;align-items:center}
+  .split .divider{position:absolute;left:calc(50% - 12px);top:14%;bottom:14%;
+    width:2px;background:rgba(140,150,162,.16)}
+  .brandbar{position:absolute;top:0;left:0;right:0;height:54px;
+    background:linear-gradient(90deg,#0a0c10,#ffffff08);
+    border-bottom:1px solid rgba(255,184,74,.12)}
+  .brandbar .elfan-logo{position:absolute;left:14px;top:8px;
+    width:46px;height:46px}
+  .brandbar .elfan-text{position:absolute;left:68px;top:16px;
+    font-size:14px;font-weight:600;color:var(--teal);letter-spacing:.3px}
+  .brandbar .lw-logo{position:absolute;right:14px;top:6px;
+    width:30px;height:30px}
+  .brandbar .lw-text{position:absolute;right:50px;top:34px;
+    font-size:11px;color:var(--muted-l);letter-spacing:.3px}
+  .brandbar .top-accent{position:absolute;bottom:-1px;left:0;right:0;
+    height:2px;background:linear-gradient(90deg,transparent,var(--amber),transparent)}
+  .arab-block{display:inline-block;background:#1c222a;border-radius:8px;
+    padding:6px 10px;margin-bottom:14px}
+  .basmalah{font-size:20px;color:var(--teal);font-weight:600;
+    font-family:"Segoe UI",Tahoma,"Arial Unicode MS",sans-serif;line-height:1.25}
+  .salam{font-size:54px;color:var(--amber);font-weight:700;line-height:1.1;
+    font-family:"Segoe UI",Tahoma,"Arial Unicode MS",sans-serif;letter-spacing:.5px;
+    text-shadow:0 0 24px rgba(255,184,74,.4)}
+  .welcome-line{font-size:22px;color:var(--white);margin-top:8px}
+  .welcome-title{font-size:30px;color:var(--amber);margin:2px 0 10px;
+    font-weight:600;letter-spacing:.5px}
+  .body{font-size:15px;color:var(--muted-l);line-height:1.55;margin:6px 0}
+  .identity{font-size:13px;color:var(--teal);font-weight:600;margin-bottom:2px}
+  .identity-sub{font-size:12px;color:var(--muted-l)}
+  .clock{position:relative;width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle at 50% 40%, #161c25, #0a0c10 80%);
+    border:2px solid rgba(255,184,74,.55);
+    box-shadow:0 0 30px rgba(255,184,74,.18);
+    display:flex;align-items:center;justify-content:center}
+  .clock-ring{position:absolute;inset:2px;border-radius:50%;
+    border:1px solid rgba(140,150,162,.25)}
+  .clock svg{position:absolute;inset:0;width:100%;height:100%}
+  .date{font-size:13px;color:var(--muted-l);margin-top:10px;text-align:center}
+  .date strong{color:var(--white)}
+  .hijriah{font-size:14px;color:var(--amber);font-weight:600;margin-top:2px}
+  .hijriah-sub{font-size:11px;color:var(--muted)}
+  .footer{position:absolute;left:0;right:0;bottom:0;height:50px;
+    background:#0a0c10;border-top:1px solid rgba(255,184,74,.12);
+    display:flex;align-items:center;padding:0 18px;gap:14px}
+  .footer .loc{font-size:12px;color:var(--muted-l)}
+  .footer .loc .dot{color:var(--teal)}
+  .footer .right{position:absolute;right:14px;color:var(--amber);
+    font-size:15px;font-weight:600;letter-spacing:.4px}
+  .tv-extra{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .tv-extra small{color:var(--teal);font-size:12px}
+  .tv-extra .sync{text-align:left;font-size:12px;color:var(--teal);
+    margin-top:4px}
+  /* mobile portrait reflow */
+  .mobile .split{flex-direction:column}
+  .mobile .left{flex:1;padding:18px 18px 10px;justify-content:center}
+  .mobile .right{flex:0 0 auto;align-self:center;padding:8px}
+  .mobile .salam{font-size:44px}
+  .mobile .brandbar{height:70px}
+  .mobile .brandbar .elfan-logo{width:58px;height:58px;top:8px}
+  .mobile .brandbar .elfan-text{top:30px;font-size:15px}
+  .mobile .brandbar .lw-logo{width:42px;height:42px}
+  .mobile .brandbar .lw-text{right:60px;top:50px;font-size:12px}
+  .tablet .split .right .clock{width:150px;height:150px}
+  .tablet .salam{font-size:46px}
+  .desktop .split .right .clock{width:150px;height:150px}
+  .desktop .salam{font-size:44px}
+  .desktop .brandbar{height:46px}
+  .desktop .brandbar .elfan-logo{width:34px;height:34px;top:6px}
+  .desktop .brandbar .elfan-text{top:12px;font-size:12px}
+  .desktop .brandbar .lw-logo{width:24px;height:24px}
+  .desktop .brandbar .lw-text{right:38px;top:28px;font-size:10px}
+  .device-frame{position:absolute;inset:-8px;border-radius:16px;
+    border:1px solid rgba(120,130,150,.18);
+    background:linear-gradient(180deg,#0b0d10,#0a0c10);
+    box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+  .device-frame.tv{border-radius:14px}
+  .device-frame.desktop{border-radius:14px}
+  .device-frame.tablet{border-radius:18px}
+  .device-frame.mobile{border-radius:28px}
+  .device-frame .inner-edge{position:absolute;inset:0;
+    border:1px solid rgba(110,120,140,.12)}
+  .tv-stand{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);
+    width:120px;height:8px;background:#0a0c10;border-radius:2px;
+    box-shadow:0 6px 10px -4px rgba(0,0,0,.7)}
+  .footer-meta{position:absolute;bottom:0;left:0;right:0;height:50px;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 18px;background:#0a0c10;border-top:1px solid rgba(255,184,74,.12)}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>ELFAN TV · Slide 1 Eksplorasi Visual</h1>
+  <p class="sub">Salam Pembuka / Welcome — kerangka komposisi per perangkat, prinsip Adaptive Responsive</p>
+
+  <div class="legend">
+    <span><i style="background:var(--teal)"></i> Identitas utama Elfan AI Academy</span>
+    <span><i style="background:var(--amber)"></i> Salam / jam / tanggal Hijriah</span>
+    <span><i style="background:#64748b"></i> Label pendukung</span>
+    <span><i style="background:linear-gradient(90deg,var(--teal) 0%, var(--teal) 50%, #64748b 50%, #64748b 100%)"></i> K-1 panel (kiri lebih lebar, kanan identitas + jam)</span>
+  </div>
+
+  <div class="sheet">
+    <!-- Android TV 16:9 -->
+    <div class="device tv">
+      <div class="device-frame tv">
+        <div class="tv-stand"></div>
+        <div style="position:relative;width:100%;padding-bottom:56.25%;overflow:hidden">
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)">
+            <div class="brandbar">
+              <img class="elfan-logo" src="assets/branding/Elfan AI Academy Logo Transparent 2.png"
+                   alt="Logo Elfan AI Academy" style="object-fit:contain">
+              <div class="elfan-text">Elfan AI Academy</div>
+              <img class="lw-logo" src="assets/branding/logo alwustho.png"
+                   alt="Logo Alwustho Technologies" style="object-fit:contain">
+              <div class="lw-text">ELFAN Smart Audio</div>
+              <div class="top-accent"></div>
+            </div>
+            <div class="split">
+              <div class="left">
+                <div class="divider"></div>
+                <div class="arab-block"><span class="basmalah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</span></div>
+                <div class="salam">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+                <div class="welcome-line">Welcome to</div>
+                <div class="welcome-title">ELFAN TV</div>
+                <div class="body">Selamat Datang di ELFAN TV — sistem informasi dan otomasi audio lingkungan pesantren. Salam hangat dari Elfan AI Academy bersama Alwustho Technologies. Siap menyampaikan pengumuman, jadwal, dan layanan digital untuk komunitas pesantren.</div>
+                <div class="tv-extra">
+                  <small>Elfan AI Academy · Alwustho Technologies</small>
+                  <div class="sync"><strong>Sinkronisasi:</strong> aktif</div>
+                </div>
+              </div>
+              <div class="right">
+                <div class="identity">Elfan AI Academy</div>
+                <div class="identity-sub">Alwustho Technologies</div>
+                <div class="clock" style="margin-top:8px">
+                  <div class="clock-ring"></div>
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(140,150,162,.35)" stroke-width="1"/>
+                    <g stroke="rgba(180,190,204,.9)" stroke-width="1.5" stroke-linecap="round">
+                      <line x1="60" y1="8" x2="60" y2="14"/>
+                      <line x1="106" y1="60" x2="100" y2="60"/>
+                      <line x1="60" y1="112" x2="60" y2="106"/>
+                      <line x1="14" y1="60" x2="20" y2="60"/>
+                    </g>
+                    <g fill="rgba(145,160,180,.95)" font-family="Segoe UI" font-size="8" text-anchor="middle">
+                      <text x="60" y="17">12</text>
+                      <text x="92" y="20">1</text>
+                      <text x="105" y="64">2</text>
+                      <text x="96" y="103">3</text>
+                      <text x="60" y="111">4</text>
+                      <text x="24" y="103">5</text>
+                      <text x="7" y="64">6</text>
+                      <text x="14" y="20">7</text>
+                      <text x="24" y="10">8</text>
+                      <text x="104" y="11">9</text>
+                      <text x="106" y="10">10</text>
+                      <text x="92" y="13">11</text>
+                    </g>
+                    <line x1="60" y1="60" x2="60" y2="30" stroke="#ffb95a" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="60" y1="60" x2="90" y2="60" stroke="rgba(180,200,210,.9)" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="60" cy="60" r="2.5" fill="#ffffff"/>
+                  </svg>
+                </div>
+                <div class="date"><strong>Jumat, 4 Februari 2026</strong></div>
+                <div class="hijriah">1448 H · Rabi’ II</div>
+                <div class="hijriah-sub">Jumadal Akhira</div>
+              </div>
+            </div>
+            <div class="footer-meta">
+              <div class="loc"><span class="dot">●</span> LCD TV · Ruang Mawlp.18</div>
+              <div class="right">1 / 6</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop -->
+    <div class="device desktop">
+      <div class="device-frame desktop">
+        <div style="position:relative;width:100%;padding-bottom:56.25%;overflow:hidden">
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)">
+            <div class="brandbar">
+              <img class="elfan-logo" src="assets/branding/Elfan AI Academy Logo Transparent 2.png"
+                   alt="Logo Elfan AI Academy" style="object-fit:contain">
+              <div class="elfan-text">Elfan AI Academy</div>
+              <img class="lw-logo" src="assets/branding/logo alwustho.png"
+                   alt="Logo Alwustho Technologies" style="object-fit:contain">
+              <div class="lw-text">ELFAN Smart Audio</div>
+              <div class="top-accent"></div>
+            </div>
+            <div class="split">
+              <div class="left">
+                <div class="divider"></div>
+                <div class="arab-block"><span class="basmalah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</span></div>
+                <div class="salam">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+                <div class="welcome-line">Welcome to</div>
+                <div class="welcome-title">ELFAN TV</div>
+                <div class="body">Selamat Datang di ELFAN TV — sistem informasi dan otomasi audio lingkungan pesantren. Salam hangat dari Elfan AI Academy bersama Alwustho Technologies.</div>
+                <div class="tv-extra">
+                  <small>Elfan AI Academy · Alwustho Technologies</small>
+                </div>
+              </div>
+              <div class="right">
+                <div class="identity">Elfan AI Academy</div>
+                <div class="identity-sub">Alwustho Technologies</div>
+                <div class="clock" style="margin-top:6px">
+                  <div class="clock-ring"></div>
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(140,150,162,.35)" stroke-width="1"/>
+                    <g stroke="rgba(180,190,204,.9)" stroke-width="1.5" stroke-linecap="round">
+                      <line x1="60" y1="8" x2="60" y2="14"/>
+                      <line x1="106" y1="60" x2="100" y2="60"/>
+                      <line x1="60" y1="112" x2="60" y2="106"/>
+                      <line x1="14" y1="60" x2="20" y2="60"/>
+                    </g>
+                    <g fill="rgba(145,160,180,.95)" font-family="Segoe UI" font-size="8" text-anchor="middle">
+                      <text x="60" y="17">12</text>
+                      <text x="92" y="20">1</text>
+                      <text x="105" y="64">2</text>
+                      <text x="96" y="103">3</text>
+                      <text x="60" y="111">4</text>
+                      <text x="24" y="103">5</text>
+                      <text x="7" y="64">6</text>
+                      <text x="14" y="20">7</text>
+                      <text x="24" y="10">8</text>
+                      <text x="104" y="11">9</text>
+                      <text x="106" y="10">10</text>
+                      <text x="92" y="13">11</text>
+                    </g>
+                    <line x1="60" y1="60" x2="60" y2="30" stroke="#ffb95a" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="60" y1="60" x2="90" y2="60" stroke="rgba(180,200,210,.9)" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="60" cy="60" r="2.5" fill="#ffffff"/>
+                  </svg>
+                </div>
+                <div class="date"><strong>Jumat, 4 Februari 2026</strong></div>
+                <div class="hijriah">1448 H · Rabi’ II</div>
+                <div class="hijriah-sub">Jumadal Akhira</div>
+              </div>
+            </div>
+            <div class="footer-meta">
+              <div class="loc"><span class="dot">●</span> LCD TV · Ruang Mawlp.18</div>
+              <div class="right">1 / 6</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tablet landscape -->
+    <div class="device tablet">
+      <div class="device-frame tablet">
+        <div style="position:relative;width:100%;padding-bottom:62.5%;overflow:hidden">
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)">
+            <div class="brandbar">
+              <img class="elfan-logo" src="assets/branding/Elfan AI Academy Logo Transparent 2.png"
+                   alt="Logo Elfan AI Academy" style="object-fit:contain">
+              <div class="elfan-text">Elfan AI Academy</div>
+              <img class="lw-logo" src="assets/branding/logo alwustho.png"
+                   alt="Logo Alwustho Technologies" style="object-fit:contain">
+              <div class="lw-text">ELFAN Smart Audio</div>
+              <div class="top-accent"></div>
+            </div>
+            <div class="split">
+              <div class="left">
+                <div class="divider"></div>
+                <div class="arab-block"><span class="basmalah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</span></div>
+                <div class="salam">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+                <div class="welcome-line">Welcome to</div>
+                <div class="welcome-title">ELFAN TV</div>
+                <div class="body">Selamat Datang di ELFAN TV. Salam hangat dari Elfan AI Academy dan Alwustho Technologies untuk komunitas pesantren.</div>
+                <div class="tv-extra">
+                  <small>Elfan AI Academy · Alwustho Technologies</small>
+                </div>
+              </div>
+              <div class="right">
+                <div class="identity">Elfan AI Academy</div>
+                <div class="identity-sub">Alwustho Technologies</div>
+                <div class="clock" style="margin-top:6px">
+                  <div class="clock-ring"></div>
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(140,150,162,.35)" stroke-width="1"/>
+                    <g stroke="rgba(180,190,204,.9)" stroke-width="1.5" stroke-linecap="round">
+                      <line x1="60" y1="8" x2="60" y2="14"/>
+                      <line x1="106" y1="60" x2="100" y2="60"/>
+                      <line x1="60" y1="112" x2="60" y2="106"/>
+                      <line x1="14" y1="60" x2="20" y2="60"/>
+                    </g>
+                    <g fill="rgba(145,160,180,.95)" font-family="Segoe UI" font-size="8" text-anchor="middle">
+                      <text x="60" y="17">12</text>
+                      <text x="92" y="20">1</text>
+                      <text x="105" y="64">2</text>
+                      <text x="96" y="103">3</text>
+                      <text x="60" y="111">4</text>
+                      <text x="24" y="103">5</text>
+                      <text x="7" y="64">6</text>
+                      <text x="14" y="20">7</text>
+                      <text x="24" y="10">8</text>
+                      <text x="104" y="11">9</text>
+                      <text x="106" y="10">10</text>
+                      <text x="92" y="13">11</text>
+                    </g>
+                    <line x1="60" y1="60" x2="60" y2="30" stroke="#ffb95a" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="60" y1="60" x2="90" y2="60" stroke="rgba(180,200,210,.9)" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="60" cy="60" r="2.5" fill="#ffffff"/>
+                  </svg>
+                </div>
+                <div class="date"><strong>Jumat, 4 Februari 2026</strong></div>
+                <div class="hijriah">1448 H · Rabi’ II</div>
+                <div class="hijriah-sub">Jumadal Akhira</div>
+              </div>
+            </div>
+            <div class="footer-meta">
+              <div class="loc"><span class="dot">●</span> LCD TV · Ruang Mawlp.18</div>
+              <div class="right">1 / 6</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile portrait -->
+    <div class="device mobile">
+      <div class="device-frame mobile">
+        <div style="position:relative;width:100%;padding-bottom:157%;overflow:hidden">
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)">
+            <div class="brandbar">
+              <img class="elfan-logo" src="assets/branding/Elfan AI Academy Logo Transparent 2.png"
+                   alt="Logo Elfan AI Academy" style="object-fit:contain">
+              <div class="elfan-text">Elfan AI Academy</div>
+              <img class="lw-logo" src="assets/branding/logo alwustho.png"
+                   alt="logo Alwustho Technologies" style="object-fit:contain">
+              <div class="lw-text">ELFAN Smart Audio</div>
+              <div class="top-accent"></div>
+            </div>
+            <div class="split">
+              <div class="left">
+                <div class="divider" style="display:none"></div>
+                <div class="arab-block"><span class="basmalah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</span></div>
+                <div class="salam">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+                <div class="welcome-line">Welcome to</div>
+                <div class="welcome-title">ELFAN TV</div>
+                <div class="body">Selamat Datang di ELFAN TV — sistem informasi dan otomasi audio lingkungan pesantren. Salam hangat dari Elfan AI Academy bersama Alwustho Technologies. Siap menyampaikan pengumuman, jadwal, dan layanan digital untuk komunitas pesantren.</div>
+                <div class="tv-extra">
+                  <small>Elfan AI Academy · Alwustho Technologies</small>
+                  <div class="sync"><strong>Sinkronisasi:</strong> aktif</div>
+                </div>
+              </div>
+              <div class="right">
+                <div class="identity" style="display:none">Elfan AI Academy</div>
+                <div class="identity-sub" style="display:none">Alwustho Technologies</div>
+                <div class="clock" style="margin-top:4px">
+                  <div class="clock-ring"></div>
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(140,150,162,.35)" stroke-width="1"/>
+                    <g stroke="rgba(180,190,204,.9)" stroke-width="1.5" stroke-linecap="round">
+                      <line x1="60" y1="8" x2="60" y2="14"/>
+                      <line x1="106" y1="60" x2="100" y2="60"/>
+                      <line x1="60" y1="112" x2="60" y2="106"/>
+                      <line x1="14" y1="60" x2="20" y2="60"/>
+                    </g>
+                    <g fill="rgba(145,160,180,.95)" font-family="Segoe UI" font-size="8" text-anchor="middle">
+                      <text x="60" y="17">12</text>
+                      <text x="92" y="20">1</text>
+                      <text x="105" y="64">2</text>
+                      <text x="96" y="103">3</text>
+                      <text x="60" y="111">4</text>
+                      <text x="24" y="103">5</text>
+                      <text x="7" y="64">6</text>
+                      <text x="14" y="20">7</text>
+                      <text x="24" y="10">8</text>
+                      <text x="104" y="11">9</text>
+                      <text x="106" y="10">10</text>
+                      <text x="92" y="13">11</text>
+                    </g>
+                    <line x1="60" y1="60" x2="60" y2="30" stroke="#ffb95a" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="60" y1="60" x2="90" y2="60" stroke="rgba(180,200,210,.9)" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="60" cy="60" r="2.5" fill="#ffffff"/>
+                  </svg>
+                </div>
+                <div class="date"><strong>Jumat, 4 Februari 2026</strong></div>
+                <div class="hijriah">1448 H · Rabi’ II</div>
+                <div class="hijriah-sub">Jumadal Akhira</div>
+              </div>
+            </div>
+            <div class="footer-meta">
+              <div class="loc"><span class="dot">●</span> LCD TV · Ruang Mawlp.18</div>
+              <div class="right">1 / 6</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="width:100%;max-width:1280px;font-size:12px;color:var(--muted-l);line-height:1.6;
+    background:rgba(20,26,36,.45);border:1px solid rgba(120,130,150,.12);
+    border-radius:10px;padding:12px 16px">
+    <strong>Catatan komposisi (TBD pemilik produk)</strong><br>
+    • Layout inti mengikuti K-1: panel kiri lebih lebar untuk narasi sambutan, panel kanan untuk identitas visual + jam besar.<br>
+    • Elemen wajib §12.9.4 tetap: basmalah Arab, salam, pesan sambutan, identitas Elfan AI Academy dan ELFAN Smart Audio, tanggal Hijriah, indikator 1/6 di footer kanan, lokasi TV di footer kiri.<br>
+    • Perbedaan per perangkat mengikuti prinsip Adaptive Responsive: layout tidak di-zoom, komposisi mengalami reflow/ubah rasio/posisi logo, namun makna konten tetap ada dan keterbacaan jarak jauh tetap diprioritaskan.<br>
+    • Placeholder: tanggal Hijriah contoh "1448 H · Rabi’ II", durasi tampil Slide 1 belum ditentukan, lokasi TV/footer kiri menunggu konfigurasi final.<br>
+    • Logo resmi tidak dimodifikasi: Elfan AI Academy Logo Transparent 2.png (852×1064 RGBA) dan logo alwustho.png (1264×1264 RGBA).
+  </div>
+</div>
+</body>
+</html>

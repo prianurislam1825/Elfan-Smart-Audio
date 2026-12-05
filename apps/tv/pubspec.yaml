@@ -1,0 +1,27 @@
+name: elfan_tv
+description: "ELFAN TV — Android TV slideshow for ELFAN Smart Audio"
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  hijri: ^3.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Official brand assets supplied by the Product Owner. File names and bytes
+  # are kept identical to `assets/branding/` at the repository root; logos are
+  # never redrawn or recolored (DESIGN_SPECIFICATION §12.9.4.1).
+  assets:
+    - assets/branding/

@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Coverage & test artifacts
+coverage/
+
+# Prisma / database (stage 2)
+prisma/*.db
+prisma/*.db-journal
+
+# Python cache (agent skill tooling)
+__pycache__/
+*.pyc
+
+# Local tool state (sebelumnya hanya di .git/info/exclude)
+/.freebuff/
