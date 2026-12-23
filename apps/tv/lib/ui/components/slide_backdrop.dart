@@ -19,7 +19,7 @@ class SlideBackdrop extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [ElfanColors.backgroundRaised, ElfanColors.background],
+          colors: [WelcomeColors.backgroundRaised, WelcomeColors.background],
         ),
       ),
       child: Stack(
@@ -31,7 +31,10 @@ class SlideBackdrop extends StatelessWidget {
                 gradient: RadialGradient(
                   center: Alignment(-0.85, -1.05),
                   radius: 1.35,
-                  colors: [Color(0x262DD4BF), Color(0x002DD4BF)],
+                  colors: [
+                    WelcomeColors.primaryGlow,
+                    WelcomeColors.primaryGlowFade,
+                  ],
                 ),
               ),
             ),
@@ -42,7 +45,10 @@ class SlideBackdrop extends StatelessWidget {
                 gradient: RadialGradient(
                   center: Alignment(1.1, 1.15),
                   radius: 1.15,
-                  colors: [Color(0x1AF59E0B), Color(0x00F59E0B)],
+                  colors: [
+                    WelcomeColors.accentGlow,
+                    WelcomeColors.accentGlowFade,
+                  ],
                 ),
               ),
             ),

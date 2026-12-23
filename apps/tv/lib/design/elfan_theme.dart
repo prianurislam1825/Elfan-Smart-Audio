@@ -13,10 +13,10 @@ abstract final class ElfanTheme {
       onPrimary: ElfanColors.textOnAccent,
       secondary: ElfanColors.primaryDim,
       onSecondary: ElfanColors.text,
-      tertiary: ElfanColors.accent,
+      tertiary: ElfanColors.success,
       surface: ElfanColors.surface,
       onSurface: ElfanColors.text,
-      surfaceContainerHighest: ElfanColors.surfaceVariant,
+      surfaceContainerHighest: ElfanColors.surfaceMuted,
       outline: ElfanColors.border,
       error: ElfanColors.danger,
     );

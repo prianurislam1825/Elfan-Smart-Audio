@@ -13,6 +13,8 @@ class SlideIndicator extends StatelessWidget {
     required this.barWidth,
     required this.barHeight,
     required this.barGap,
+    this.activeColor = WelcomeColors.primary,
+    this.inactiveColor = WelcomeColors.border,
   });
 
   /// Zero-based index of the visible slide.
@@ -22,6 +24,11 @@ class SlideIndicator extends StatelessWidget {
   final double barWidth;
   final double barHeight;
   final double barGap;
+
+  /// Defaults keep Slide 1's approved render; Slide 2 passes the unified
+  /// Electric Cyan and Navy border.
+  final Color activeColor;
+  final Color inactiveColor;
 
   @override
   Widget build(BuildContext context) {
@@ -37,19 +44,13 @@ class SlideIndicator extends StatelessWidget {
               width: index == current ? barWidth : barWidth * 0.32,
               height: barHeight,
               decoration: BoxDecoration(
-                color: index == current
-                    ? ElfanColors.primary
-                    : ElfanColors.border,
+                color: index == current ? activeColor : inactiveColor,
                 borderRadius: BorderRadius.all(Radius.circular(barHeight)),
               ),
             ),
           ],
           SizedBox(width: barGap * 1.5),
-          Text(
-            '${current + 1} / $total',
-            maxLines: 1,
-            style: labelStyle,
-          ),
+          Text('${current + 1} / $total', maxLines: 1, style: labelStyle),
         ],
       ),
     );

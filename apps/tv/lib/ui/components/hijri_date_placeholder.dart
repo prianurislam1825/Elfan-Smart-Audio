@@ -38,10 +38,10 @@ class HijriDatePlaceholder extends StatelessWidget {
         children: [
           DecoratedBox(
             decoration: const BoxDecoration(
-              color: ElfanColors.surfaceVariant,
+              color: WelcomeColors.surfaceVariant,
               borderRadius: BorderRadius.all(Radius.circular(999)),
               border: Border.fromBorderSide(
-                BorderSide(color: ElfanColors.border),
+                BorderSide(color: WelcomeColors.border),
               ),
             ),
             child: Padding(
@@ -56,7 +56,7 @@ class HijriDatePlaceholder extends StatelessWidget {
                     width: badgeSize,
                     height: badgeSize,
                     decoration: const BoxDecoration(
-                      color: ElfanColors.accent,
+                      color: WelcomeColors.accent,
                       shape: BoxShape.circle,
                     ),
                   ),

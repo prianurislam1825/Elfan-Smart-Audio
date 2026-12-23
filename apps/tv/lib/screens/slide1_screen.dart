@@ -55,6 +55,7 @@ class Slide1Screen extends StatelessWidget {
 
     final Widget content = presentation == PresentationMode.tvSlides
         ? SlideStage(
+            letterboxColor: WelcomeColors.background,
             child: WelcomeSlide(
               layout: WelcomeLayout.tv,
               nowProvider: nowProvider,
@@ -69,7 +70,7 @@ class Slide1Screen extends StatelessWidget {
           );
 
     return Scaffold(
-      backgroundColor: ElfanColors.background,
+      backgroundColor: WelcomeColors.background,
       body: CallbackShortcuts(
         bindings: bindings,
         child: Focus(autofocus: true, child: content),

@@ -92,7 +92,7 @@ class _HijriDateLabelState extends State<HijriDateLabel> {
               label ?? 'Di luar rentang kalender',
               maxLines: 1,
               style: label == null
-                  ? widget.dateStyle.copyWith(color: ElfanColors.textMuted)
+                  ? widget.dateStyle.copyWith(color: WelcomeColors.textMuted)
                   : widget.dateStyle,
             ),
           ),

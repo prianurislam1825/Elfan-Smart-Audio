@@ -1,6 +1,6 @@
 # ELFAN Smart Audio — Dokumentasi
 
-Status dokumen: **IMPLEMENTED** (indeks) · Terakhir diperbarui: 2026-12-03
+Status dokumen: **IMPLEMENTED** (indeks) · Terakhir diperbarui: 2026-12-07
 
 Sistem informasi dan otomasi audio untuk lingkungan pesantren. Terdiri dari ELFAN Core (backend),
 ELFAN TV (Flutter Android TV), dan ELFAN Admin (Flutter), yang berjalan berdampingan dengan Home Assistant.
@@ -58,6 +58,7 @@ ELFAN TV (Flutter Android TV), dan ELFAN Admin (Flutter), yang berjalan berdampi
 | --- | --- | --- |
 | [DEVELOPMENT_GUIDE.md](12-development/DEVELOPMENT_GUIDE.md) | IMPLEMENTED | Setup, perintah, konvensi, troubleshooting |
 | [ELFAN-TV-SLIDE-1.md](12-development/ELFAN-TV-SLIDE-1.md) | IMPLEMENTED | Implementasi Slide 1 ELFAN TV (Flutter), struktur widget, hasil uji, asumsi terbuka |
+| [ELFAN-TV-SLIDE-2.md](12-development/ELFAN-TV-SLIDE-2.md) | DRAFT | Slide 2 revisi 5: design system terpadu navy/cyan/emerald, dashboard K-4, responsive 720p–4K, motion, state loading/empty/error, data contoh preview |
 
 ### Lain-lain
 

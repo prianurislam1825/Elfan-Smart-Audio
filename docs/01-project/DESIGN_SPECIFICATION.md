@@ -22,13 +22,16 @@ produk ditandai eksplisit sebagai *kandidat* pada §14.
 | D-08 | Tidak menggunakan emoji sebagai ikon; tidak memaksakan layout dashboard web ke TV | Disetujui (berlaku sejak AGENTS.md) |
 | D-09 | Urutan, nama, dan fungsi enam slide TV tetap: Welcome / Salam, Dashboard Aktivitas Hari Ini, Informasi Kehadiran Santri, Jadwal Kegiatan Akademik, Prestasi Santri, Karya Santri | Disetujui (2026-12-02, spesifikasi konten) |
 | D-10 | Konten, tujuan, sumber data, dan aturan penayangan Slide 1–6 disetujui Product Owner, termasuk antrean prestasi 8–12 detik, paginasi karya 6 per halaman/8 detik, dan persistent cursor | Disetujui (2026-12-02) |
-| D-11 | Header TV tanpa jam digital; jam besar hanya di kartu A Slide 2; identitas ELFAN dan tanggal dipertahankan | Disetujui (2026-12-02) |
+| D-11 | Header TV memuat identitas ELFAN, tanggal, dan jam ringkas; jam besar tetap menjadi fokus di kartu A Slide 2 | Disetujui (revisi 2026-12-07) |
+| D-12 | Palet identitas terpadu seluruh slide: Deep Navy `#07172B`, Navy Blue `#102B46`, Electric Cyan `#27C7D9`, Soft White `#E8F2F7`, Slate `#8FA6BA`, Emerald `#38D6A5` (status aktif saja) | Disetujui (2026-12-07) |
+| D-13 | Slide 1 dibekukan secara visual; nilai warna lamanya dipertahankan sebagai token `WelcomeColors` sampai pembaruan visual Slide 1 disetujui | Disetujui (2026-12-07) |
 
 ### 0.2 Yang belum disetujui (kandidat)
 
-Warna teal/amber, pasangan font Lexend + Source Sans 3, ikon Phosphor, nilai breakpoint, dan seluruh
-angka tipografi/spacing di dokumen ini adalah **usulan**. Jangan menganggapnya identitas final dan
-jangan menggunakannya sebagai alasan menambah dependency.
+Palet warna TV sudah diputuskan (D-12, §6.1) dan tidak lagi kandidat. Pasangan font Lexend + Source
+Sans 3, ikon Phosphor, nilai breakpoint, dan angka tipografi/spacing lain di dokumen ini masih
+**usulan**. Jangan menganggapnya identitas final dan jangan menggunakannya sebagai alasan menambah
+dependency.
 
 ### 0.3 Di luar lingkup
 
@@ -252,36 +255,41 @@ Line-height: display 1.1 · heading 1.15–1.25 · body 1.4 · caption 1.35. Tek
 
 ## 6. Color System
 
-### 6.1 Palet kandidat (belum disetujui)
+### 6.1 Palet identitas terpadu (disetujui 2026-12-07)
 
-Berasal dari palet *LMS — education teal + course amber* pada dataset skill, dengan nilai tema gelap
-diturunkan untuk TV. **Semua nilai wajib diuji kontras sebelum implementasi**; jika gagal, nilai
-final menunggu keputusan pemilik produk.
+Seluruh slide TV memakai satu sumber warna: `lib/design/elfan_colors.dart` → `ElfanColors`.
+Palet ini menggantikan kandidat teal/amber untuk TV.
 
-| Token | Light (Admin) | Dark (TV) |
+| Token | Nilai | Peran |
 | --- | --- | --- |
-| `primary` | `#0D9488` | `#2DD4BF` |
-| `onPrimary` | `#FFFFFF` | `#04211E` |
-| `secondary` | `#2DD4BF` | `#0D9488` |
-| `accent` | `#D97706` | `#F59E0B` |
-| `background` | `#F0FDFA` | `#0B1220` |
-| `surface` | `#FFFFFF` | `#111C2E` |
-| `surfaceVariant` | `#E8F1F4` | `#16243A` |
-| `text` | `#134E4A` | `#E6F4F1` |
-| `textMuted` | `#475569` | `#94A3B8` |
-| `border` | `#D5E8E6` | `#24405A` |
-| `success` | `#16A34A` | `#4ADE80` |
-| `warning` | `#B45309` | `#FBBF24` |
-| `danger` | `#DC2626` | `#F87171` |
-| `info` | `#2563EB` | `#60A5FA` |
+| `background` | `#07172B` Deep Navy | Latar utama seluruh slide |
+| `surface` | `#102B46` Navy Blue | Panel dan kartu |
+| `primary` | `#27C7D9` Electric Cyan | Aksen identitas ELFAN, ikon, penekanan netral |
+| `text` | `#E8F2F7` Soft White | Teks utama |
+| `textMuted` | `#8FA6BA` Slate | Teks sekunder |
+| `success` | `#38D6A5` Emerald | **Hanya** status aktif: audio diputar, aktivitas/agenda berlangsung, keberhasilan |
+| `border` | `#1D3A54` | Garis pemisah tipis |
+| `textFaint` | `#7E97AB` | Label tersier, tetap ≥ 4,5:1 pada `surface` |
+| `surfaceMuted` | `#0B2137` | Strip “berikutnya”, skeleton, avatar well |
+| `danger` | `#FCA5A5` | Galat data |
+
+Kontras pada `surface`: `text` ≈ 12,4:1, `textMuted` ≈ 5,3:1, `textFaint` ≈ 4,7:1,
+`primary` ≈ 6,9:1, `success` ≈ 7,9:1.
+
+**Pengecualian Slide 1.** Slide 1 sudah disetujui dan tidak boleh berubah secara visual. Widget
+Slide 1 memakai token beku `WelcomeColors` di file yang sama (nilai `#0B1220`, `#111C2E`,
+`#2DD4BF`, `#E6F4F1`, `#94A3B8`, amber `#F59E0B`). Token itu tidak boleh dipakai untuk slide baru,
+dan dihapus setelah pembaruan visual Slide 1 disetujui.
 
 ### 6.2 Aturan warna
 
 - TV **dark-first** (glare ruang aula, panel besar); Admin **light-first**, dark mode opsional dan
   belum disetujui sebagai kebutuhan.
 - Warna status tidak boleh menjadi satu-satunya pembeda; selalu disertai ikon dan/atau label.
-- `accent` amber dan `warning` amber berdekatan; `accent` hanya untuk sorotan netral, `warning`
-  selalu dengan ikon peringatan.
+- Electric Cyan adalah satu-satunya aksen identitas. Emerald tidak boleh menjadi warna tema,
+  latar panel, atau dekorasi: hanya status aktif/keberhasilan yang benar-benar terjadi.
+- Tidak ada gradient panel; permukaan kartu rata (flat) dengan hairline. Gradient hanya untuk latar
+  slide yang sangat halus dan tidak lebih dari satu lapisan glow dekoratif.
 - Kontras minimum: teks normal 4.5:1, teks besar/non-teks 3:1; TV ditargetkan 7:1.
 - Tidak ada hex hardcoded di layar; semua lewat token semantik dan `ThemeExtension`.
 - Warna harus tetap terbaca pada mode terang dan gelap secara independen (bukan hasil inferensi).
@@ -760,8 +768,8 @@ ditetapkan desain, bukan Product Owner.
 | Aspek | Ketentuan |
 | --- | --- |
 | Tujuan dan fungsi | Ringkasan satu layar untuk hari ini: waktu, aktivitas, ibadah, layanan audio, sorotan santri, kutipan, dan agenda akademik. |
-| Aturan header (disetujui) | Jam digital besar tetap di kartu A. Jam digital di pojok kanan atas **dihapus** karena redundan. Identitas ELFAN dipertahankan. Tanggal ditampilkan di header. Kalender Hijriah **TBD** (P-10). |
-| Elemen UI dan komposisi | K-4: baris 1 kartu A (706), B (414), C (560); baris 2 kartu D, E, F (masing-masing 560). Setiap kartu punya judul `caption/heading3` dan isi ringkas. Kartu A: jam `display 104`; maksimum 2 baris aktivitas (`body 36`, ≤ 32 karakter per baris). Kartu B: 5 baris × 48. Kartu C: 2 kolom × 3 baris, label `caption 28` maksimum 2 baris. Kartu D: nama `heading3`, kelas/kehadiran `body`. Kartu E: kutipan `bodyLarge`, maksimum 4 baris (≤ 120 karakter) + sumber `caption`. Kartu F: maksimum 3 entri (`body 36` + `caption 28`). |
+| Aturan header (disetujui 2026-12-07) | Jam digital besar tetap di kartu A. Header menampilkan identitas ELFAN, tanggal Masehi, tanggal Hijriah, dan jam ringkas 44 unit; hierarki tetap milik kartu A. |
+| Elemen UI dan komposisi | K-4: baris 1 kartu A (706), B (414), C (560); baris 2 kartu D, E, F (masing-masing 560). Setiap kartu punya judul `caption/heading3` dan isi ringkas. Kartu A: jam 92 unit (angka terbesar di slide); maksimum 2 baris aktivitas (`body 36`, ≤ 32 karakter per baris). Kartu B: 5 baris × 44. Kartu C: 3 kolom × 2 baris chip layanan, label `caption`. Kartu D: nama `heading3`, kelas/kehadiran `body`, ring kehadiran. Kartu E: kutipan serif miring, maksimum 3 baris + sumber `caption`. Kartu F: maksimum 3 entri (`body 36` + `caption`). |
 | Sumber data | Lihat tabel area. API SI SEKOLAH masih bergantung pada C-12 (**BLOCKED**); ketersediaan field belum dikonfirmasi. |
 | Perilaku tampilan dan interaksi | Data diambil sekali per siklus rotasi. Jam berdetak tanpa layout shift. Kartu F menampilkan maksimum 3 entri terdekat; bila lebih, tampilkan penanda "+N kegiatan lain" dan daftar lengkap tersedia di Slide 4 (keputusan desain, bukan pengurangan konten). Tidak ada scroll. |
 | Kondisi kosong / tidak tersedia | A: "Belum ada aktivitas hari ini". B: "Jadwal salat belum tersedia". C: "Layanan audio belum tersedia". D: "Belum ada data spotlight". E: "Belum ada kutipan". F: "Tidak ada agenda akademik hari ini". Setiap empty state mengisi kartunya sendiri; kartu lain dan kerangka tidak bergeser. |
@@ -917,7 +925,7 @@ bukan sumber yang sama dan tidak boleh saling menggantikan.
 
 | ID | Hal | Default bila tidak ada keputusan |
 | --- | --- | --- |
-| P-01 | Warna brand final (teal/amber kandidat) | Dokumen tetap PROPOSED; implementasi tidak dimulai |
+| P-01 | Warna brand final (teal/amber kandidat) | **Diputuskan 2026-12-07** → D-12; Slide 1 dibekukan (D-13) |
 | P-02 | Famili font (Lexend + Source Sans 3; Noto Naskh Arabic) | Idem |
 | P-03 | Famili ikon (Phosphor butuh dependency vs Material Symbols bawaan) | Idem |
 | P-04 | Nilai breakpoint 600/840/1200/1600 | Idem |

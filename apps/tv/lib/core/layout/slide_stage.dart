@@ -10,14 +10,19 @@ import 'slide_canvas.dart';
 /// scaling inside the slide, so every slide shares identical type sizes and
 /// region positions at 720p, 1080p and 4K (DESIGN_SPECIFICATION §12.2, §12.6).
 class SlideStage extends StatelessWidget {
-  const SlideStage({super.key, required this.child});
+  const SlideStage({super.key, required this.child, this.letterboxColor});
 
   final Widget child;
+
+  /// Fills the space left by letterbox/pillarbox. Defaults to the unified brand
+  /// background; Slide 1 passes its frozen approved background so its render is
+  /// byte-for-byte unchanged during the design-system migration.
+  final Color? letterboxColor;
 
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: ElfanColors.background,
+      color: letterboxColor ?? ElfanColors.background,
       child: Center(
         child: AspectRatio(
           aspectRatio: SlideCanvas.aspectRatio,

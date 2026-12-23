@@ -140,7 +140,7 @@ class _SlideHeader extends StatelessWidget {
           width: (type.caption * 0.15).clamp(2.0, 5.0),
           height: type.heading3 * 1.1,
           decoration: const BoxDecoration(
-            color: ElfanColors.primary,
+            color: WelcomeColors.primary,
             borderRadius: BorderRadius.all(Radius.circular(999)),
           ),
         ),
@@ -155,7 +155,7 @@ class _SlideHeader extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: type.style(
                 TextRole.caption,
-                color: ElfanColors.primary,
+                color: WelcomeColors.primary,
                 weight: FontWeight.w600,
                 letterSpacing: type.caption * 0.16,
               ),
@@ -217,7 +217,7 @@ class _DateLabelState extends State<_DateLabel> {
       overflow: TextOverflow.ellipsis,
       style: widget.layout.type.style(
         TextRole.body,
-        color: ElfanColors.textMuted,
+        color: WelcomeColors.textMuted,
       ),
     );
   }
@@ -255,7 +255,7 @@ class _GreetingPanel extends StatelessWidget {
           maxLines: 2,
           style: type.style(
             TextRole.bodyLarge,
-            color: ElfanColors.primary,
+            color: WelcomeColors.primary,
             height: 1.9,
             letterSpacing: 1.2,
           ),
@@ -276,7 +276,7 @@ class _GreetingPanel extends StatelessWidget {
                 // Room for the harakat: they hang below the first baseline and
                 // must not touch the second line.
                 height: 1.72,
-                color: ElfanColors.text,
+                color: WelcomeColors.text,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -304,7 +304,7 @@ class _IdentityPanel extends StatelessWidget {
     final type = layout.type;
     final fallbackStyle = type.style(
       TextRole.caption,
-      color: ElfanColors.textMuted,
+      color: WelcomeColors.textMuted,
     );
     // Seconds belong to the clock: same accent, one third of the hour/minute
     // size, so `HH:mm` stays the primary element and the digits still read
@@ -312,16 +312,16 @@ class _IdentityPanel extends StatelessWidget {
     final secondsStyle = TextStyle(
       fontSize: layout.clockSize * 0.38,
       height: 1.02,
-      color: ElfanColors.primary,
+      color: WelcomeColors.primary,
       fontWeight: FontWeight.w500,
       letterSpacing: layout.clockSize * 0.01,
     );
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: ElfanColors.surface,
+        color: WelcomeColors.surface,
         borderRadius: BorderRadius.all(Radius.circular(layout.cardRadius)),
-        border: Border.all(color: ElfanColors.border),
+        border: Border.all(color: WelcomeColors.border),
       ),
       child: Padding(
         padding: EdgeInsets.all(layout.cardPadding),
@@ -334,7 +334,7 @@ class _IdentityPanel extends StatelessWidget {
             const SizedBox(
               height: 1,
               width: double.infinity,
-              child: ColoredBox(color: ElfanColors.border),
+              child: ColoredBox(color: WelcomeColors.border),
             ),
             SizedBox(height: type.body * 0.8),
             Text(
@@ -344,6 +344,7 @@ class _IdentityPanel extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: type.style(
                 TextRole.heading3,
+                color: WelcomeColors.text,
                 weight: FontWeight.w600,
                 letterSpacing: (type.heading3 * 0.05).clamp(0.4, 3.0),
               ),
@@ -360,7 +361,7 @@ class _IdentityPanel extends StatelessWidget {
               timeStyle: TextStyle(
                 fontSize: layout.clockSize,
                 height: 1.02,
-                color: ElfanColors.text,
+                color: WelcomeColors.text,
                 fontWeight: FontWeight.w400,
                 letterSpacing: -layout.clockSize * 0.02,
               ),
@@ -372,11 +373,11 @@ class _IdentityPanel extends StatelessWidget {
               caption: WelcomeCopy.hijriLabel,
               captionStyle: type.style(
                 TextRole.caption,
-                color: ElfanColors.textMuted,
+                color: WelcomeColors.textMuted,
               ),
               dateStyle: type.style(
                 TextRole.heading3,
-                color: ElfanColors.text,
+                color: WelcomeColors.text,
                 weight: FontWeight.w600,
               ),
               gap: type.caption * 0.35,
@@ -415,7 +416,7 @@ class _BrandLockup extends StatelessWidget {
         SizedBox(
           width: 1,
           height: logoBox * 0.62,
-          child: const ColoredBox(color: ElfanColors.border),
+          child: const ColoredBox(color: WelcomeColors.border),
         ),
         SizedBox(width: gap),
         BrandLogo(
@@ -451,7 +452,7 @@ class _SlideFooter extends StatelessWidget {
           width: (type.caption * 0.35).clamp(6.0, 12.0),
           height: (type.caption * 0.35).clamp(6.0, 12.0),
           decoration: const BoxDecoration(
-            color: ElfanColors.primary,
+            color: WelcomeColors.primary,
             shape: BoxShape.circle,
           ),
         ),
@@ -461,7 +462,7 @@ class _SlideFooter extends StatelessWidget {
             WelcomeCopy.locationPlaceholder,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: type.style(TextRole.body, color: ElfanColors.textMuted),
+            style: type.style(TextRole.body, color: WelcomeColors.textMuted),
           ),
         ),
         SizedBox(width: type.body * 0.5),
@@ -470,7 +471,7 @@ class _SlideFooter extends StatelessWidget {
           total: slideCount,
           labelStyle: type.style(
             TextRole.caption,
-            color: ElfanColors.accent,
+            color: WelcomeColors.accent,
             weight: FontWeight.w600,
           ),
           barWidth: layout.indicatorBarWidth,
